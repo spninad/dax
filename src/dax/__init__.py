@@ -1,2 +1,154 @@
-def main() -> None:
-    print("Hello from dax!")
+"""Dax: a modular, JAX-native training framework."""
+
+from dax.callbacks import (
+    EMA,
+    Callback,
+    CallbackList,
+    EarlyStopping,
+    GradientMonitor,
+    LearningRateMonitor,
+    ModelCheckpoint,
+    ParameterMonitor,
+    ProgressBar,
+    Stage,
+    Timer,
+)
+from dax.checkpointing import (
+    CheckpointManager,
+    CheckpointRecord,
+    KeepEveryNStepsPolicy,
+    KeepLastPolicy,
+    KeepLatestPolicy,
+    KeepPermanentStepsPolicy,
+    RestoredCheckpoint,
+    RetentionPolicy,
+    TopKPolicy,
+)
+from dax.data import CheckpointableIterator, infer_batch_size, prefetch_to_device, to_jax_tree
+from dax.distributed import (
+    DataParallelStrategy,
+    ShardedStrategy,
+    SingleDeviceStrategy,
+    Strategy,
+    resolve_strategy,
+)
+from dax.exceptions import CheckpointError, ConfigurationError, DaxError, NonFiniteError
+from dax.fabric import Fabric
+from dax.loggers import (
+    ConsoleLogger,
+    CSVLogger,
+    HistogramData,
+    ImageData,
+    JSONLLogger,
+    Logger,
+    LoggerCollection,
+    NoOpLogger,
+    TableData,
+    TensorBoardLogger,
+    VideoData,
+    WandbLogger,
+)
+from dax.metrics import (
+    AccuracyMetric,
+    LastMetric,
+    MaxMetric,
+    MeanMetric,
+    Metric,
+    MetricAggregator,
+    MetricCollection,
+    MinMetric,
+    SumMetric,
+)
+from dax.module import Module, OptimizerConfig, OptimizerHandle, State, StepContext, polyak_update
+from dax.monitoring import StatsConfig, compute_tree_stats, compute_update_ratio_stats
+from dax.precision import LossScaler, PrecisionPolicy, cast_floating_tree, parse_precision
+from dax.profiling import JaxTraceProfiler, SimpleProfiler, StepTimer, ThroughputTracker
+from dax.provenance import capture_provenance
+from dax.rng import RngManager, decode_prng_keys, encode_prng_keys
+from dax.summary import ModelSummary, model_summary
+from dax.trainer import Trainer
+
+__version__ = "0.1.0"
+
+__all__ = [
+    "EMA",
+    "AccuracyMetric",
+    "CSVLogger",
+    "Callback",
+    "CallbackList",
+    "CheckpointError",
+    "CheckpointManager",
+    "CheckpointRecord",
+    "CheckpointableIterator",
+    "ConfigurationError",
+    "ConsoleLogger",
+    "DataParallelStrategy",
+    "DaxError",
+    "EarlyStopping",
+    "Fabric",
+    "GradientMonitor",
+    "HistogramData",
+    "ImageData",
+    "JSONLLogger",
+    "JaxTraceProfiler",
+    "KeepEveryNStepsPolicy",
+    "KeepLastPolicy",
+    "KeepLatestPolicy",
+    "KeepPermanentStepsPolicy",
+    "LastMetric",
+    "LearningRateMonitor",
+    "Logger",
+    "LoggerCollection",
+    "LossScaler",
+    "MaxMetric",
+    "MeanMetric",
+    "Metric",
+    "MetricAggregator",
+    "MetricCollection",
+    "MinMetric",
+    "ModelCheckpoint",
+    "ModelSummary",
+    "Module",
+    "NoOpLogger",
+    "NonFiniteError",
+    "OptimizerConfig",
+    "OptimizerHandle",
+    "ParameterMonitor",
+    "PrecisionPolicy",
+    "ProgressBar",
+    "RestoredCheckpoint",
+    "RetentionPolicy",
+    "RngManager",
+    "ShardedStrategy",
+    "SimpleProfiler",
+    "SingleDeviceStrategy",
+    "Stage",
+    "State",
+    "StatsConfig",
+    "StepContext",
+    "StepTimer",
+    "Strategy",
+    "SumMetric",
+    "TableData",
+    "TensorBoardLogger",
+    "ThroughputTracker",
+    "Timer",
+    "TopKPolicy",
+    "Trainer",
+    "VideoData",
+    "WandbLogger",
+    "__version__",
+    "capture_provenance",
+    "cast_floating_tree",
+    "compute_tree_stats",
+    "compute_update_ratio_stats",
+    "decode_prng_keys",
+    "encode_prng_keys",
+    "infer_batch_size",
+    "model_summary",
+    "parse_precision",
+    "polyak_update",
+    "prefetch_to_device",
+    "resolve_strategy",
+    "to_jax_tree",
+]

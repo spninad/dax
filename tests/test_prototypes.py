@@ -142,7 +142,9 @@ def test_orbax_async_save_restore_and_prng_roundtrip(tmp_path: Path) -> None:
 
     np.testing.assert_array_equal(restored["w"], tree["w"])
     restored_key = jax.random.wrap_key_data(restored["rng"], impl=key_impl)
-    np.testing.assert_array_equal(jax.random.uniform(restored_key, (3,)), jax.random.uniform(key, (3,)))
+    np.testing.assert_array_equal(
+        jax.random.uniform(restored_key, (3,)), jax.random.uniform(key, (3,))
+    )
 
 
 def test_optax_helpers() -> None:

@@ -54,6 +54,7 @@ src = ["src", "tests", "examples", "benchmarks"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["B027"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
