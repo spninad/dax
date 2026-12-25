@@ -1,0 +1,17 @@
+model:
+  _target_: run.MLPModule
+  in_dim: 4
+  hidden: 16
+  out_dim: 2
+  lr: 0.02
+  seed: 0
+
+trainer:
+  _target_: dax.Trainer
+  max_steps: 10
+  enable_checkpointing: false
+  logger:
+    _target_: dax.JSONLLogger
+    save_dir: ${log_dir}
+
+log_dir: outputs/hydra_example

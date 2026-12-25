@@ -1,0 +1,150 @@
+{
+  "Small MLP": [
+    {
+      "name": "handwritten_jax",
+      "compile_ms": 86.75579199916683,
+      "steps_per_sec": 19301.44841237108,
+      "samples_per_sec": 617646.3491958745,
+      "ms_per_step": 0.05180958333464029,
+      "vs_ref": 1.0,
+      "workload": "Small MLP (host-overhead sensitive: 32->64x3->10, bs=32, 301 steps)"
+    },
+    {
+      "name": "dax_fabric",
+      "compile_ms": 73.260791003122,
+      "steps_per_sec": 20906.46967824915,
+      "samples_per_sec": 669007.0297039727,
+      "ms_per_step": 0.04783208334022978,
+      "vs_ref": 1.0831554830283796,
+      "workload": "Small MLP (host-overhead sensitive: 32->64x3->10, bs=32, 301 steps)"
+    },
+    {
+      "name": "trainer_minimal",
+      "compile_ms": 80.74108399887336,
+      "steps_per_sec": 7539.724926303113,
+      "samples_per_sec": 241271.1976416996,
+      "ms_per_step": 0.13263083332276437,
+      "vs_ref": 0.39063000688956573,
+      "workload": "Small MLP (host-overhead sensitive: 32->64x3->10, bs=32, 301 steps)"
+    },
+    {
+      "name": "trainer_scan_10",
+      "compile_ms": 91.61679200042272,
+      "steps_per_sec": 3096.66847641175,
+      "samples_per_sec": 99093.391245176,
+      "ms_per_step": 0.32292769071578026,
+      "vs_ref": 0.16043710348840814,
+      "workload": "Small MLP (host-overhead sensitive: 32->64x3->10, bs=32, 301 steps)"
+    },
+    {
+      "name": "trainer_jsonl_100",
+      "compile_ms": 68.43154200032586,
+      "steps_per_sec": 7586.6697351402445,
+      "samples_per_sec": 242773.43152448782,
+      "ms_per_step": 0.1318101400102023,
+      "vs_ref": 0.3930621978751419,
+      "workload": "Small MLP (host-overhead sensitive: 32->64x3->10, bs=32, 301 steps)"
+    },
+    {
+      "name": "trainer_grad_monitor",
+      "compile_ms": 71.12712500384077,
+      "steps_per_sec": 680.9563464410319,
+      "samples_per_sec": 21790.60308611302,
+      "ms_per_step": 1.46852291666922,
+      "vs_ref": 0.03528006457818883,
+      "workload": "Small MLP (host-overhead sensitive: 32->64x3->10, bs=32, 301 steps)"
+    },
+    {
+      "name": "trainer_async_ckpt",
+      "compile_ms": 69.14879100077087,
+      "steps_per_sec": 3262.438727253694,
+      "samples_per_sec": 104398.03927211821,
+      "ms_per_step": 0.30651916667314555,
+      "vs_ref": 0.16902559111380808,
+      "workload": "Small MLP (host-overhead sensitive: 32->64x3->10, bs=32, 301 steps)"
+    },
+    {
+      "name": "trainer_full_instrumented",
+      "compile_ms": 82.24283300660318,
+      "steps_per_sec": 527.2070311094989,
+      "samples_per_sec": 16870.624995503964,
+      "ms_per_step": 1.8967880566682045,
+      "vs_ref": 0.02731437661287588,
+      "workload": "Small MLP (host-overhead sensitive: 32->64x3->10, bs=32, 301 steps)"
+    }
+  ],
+  "Medium MLP": [
+    {
+      "name": "handwritten_jax",
+      "compile_ms": 76.99750000028871,
+      "steps_per_sec": 717.4322532625009,
+      "samples_per_sec": 91831.32841760012,
+      "ms_per_step": 1.3938598319946323,
+      "vs_ref": 1.0,
+      "workload": "Medium MLP (compute-bound: 256->512x4->64, bs=128, 251 steps)"
+    },
+    {
+      "name": "dax_fabric",
+      "compile_ms": 68.44045900652418,
+      "steps_per_sec": 647.3697265766798,
+      "samples_per_sec": 82863.32500181501,
+      "ms_per_step": 1.544712331990013,
+      "vs_ref": 0.9023426583245819,
+      "workload": "Medium MLP (compute-bound: 256->512x4->64, bs=128, 251 steps)"
+    },
+    {
+      "name": "trainer_minimal",
+      "compile_ms": 75.98491600219859,
+      "steps_per_sec": 636.1744713796519,
+      "samples_per_sec": 81430.33233659544,
+      "ms_per_step": 1.571895832021255,
+      "vs_ref": 0.8867380417965156,
+      "workload": "Medium MLP (compute-bound: 256->512x4->64, bs=128, 251 steps)"
+    },
+    {
+      "name": "trainer_scan_10",
+      "compile_ms": 106.14816699671792,
+      "steps_per_sec": 602.8654871970408,
+      "samples_per_sec": 77166.78236122122,
+      "ms_per_step": 1.6587448132905966,
+      "vs_ref": 0.8403099866998295,
+      "workload": "Medium MLP (compute-bound: 256->512x4->64, bs=128, 251 steps)"
+    },
+    {
+      "name": "trainer_jsonl_100",
+      "compile_ms": 66.49491699499777,
+      "steps_per_sec": 674.4799175826141,
+      "samples_per_sec": 86333.42945057461,
+      "ms_per_step": 1.4826238319801632,
+      "vs_ref": 0.9401304646054559,
+      "workload": "Medium MLP (compute-bound: 256->512x4->64, bs=128, 251 steps)"
+    },
+    {
+      "name": "trainer_grad_monitor",
+      "compile_ms": 71.32020800054306,
+      "steps_per_sec": 328.93431189489394,
+      "samples_per_sec": 42103.591922546424,
+      "ms_per_step": 3.0401206679816823,
+      "vs_ref": 0.4584883247150868,
+      "workload": "Medium MLP (compute-bound: 256->512x4->64, bs=128, 251 steps)"
+    },
+    {
+      "name": "trainer_async_ckpt",
+      "compile_ms": 71.08691699977499,
+      "steps_per_sec": 602.4675857803422,
+      "samples_per_sec": 77115.8509798838,
+      "ms_per_step": 1.6598403359821532,
+      "vs_ref": 0.8397553678979995,
+      "workload": "Medium MLP (compute-bound: 256->512x4->64, bs=128, 251 steps)"
+    },
+    {
+      "name": "trainer_full_instrumented",
+      "compile_ms": 80.39137500600191,
+      "steps_per_sec": 266.33247267972206,
+      "samples_per_sec": 34090.55650300442,
+      "ms_per_step": 3.7547055000031833,
+      "vs_ref": 0.37123013562407237,
+      "workload": "Medium MLP (compute-bound: 256->512x4->64, bs=128, 251 steps)"
+    }
+  ]
+}
